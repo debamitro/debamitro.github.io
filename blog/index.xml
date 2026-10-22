@@ -6,8 +6,15 @@
     <description>Recent content in 📝 Blog on Home page of Debamitro Chakraborti</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 13 Oct 2026 22:48:47 -0400</lastBuildDate>
+    <lastBuildDate>Wed, 21 Oct 2026 16:22:26 -0400</lastBuildDate>
     <atom:link href="https://debamitro.github.io/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Successful Software Rewrites With AI</title>
+      <link>https://debamitro.github.io/blog/successful-software-rewrites-with-ai/</link>
+      <pubDate>Wed, 21 Oct 2026 16:22:26 -0400</pubDate>
+      <guid>https://debamitro.github.io/blog/successful-software-rewrites-with-ai/</guid>
+      <description>&lt;p&gt;Last year in August I wrote a &lt;a href=&#34;https://debamitro.github.io/blog/lets-rewrite-in-the-age-of-ai/&#34;&gt;blog post&lt;/a&gt; where I predicted that it should be possible to do rewrite software projects using AI. Here&amp;rsquo;s an assessment of how much of that came true.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-one-that-made-the-headlines&#34;&gt;The one that made the headlines&lt;/h2&gt;&#xA;&lt;p&gt;In the first half of 2026, Anthropic rewrote the entire &lt;a href=&#34;https://bun.com&#34;&gt;Bun javascript engine&lt;/a&gt; from Zig to Rust. Details are in &lt;a href=&#34;https://bun.com/blog/bun-in-rust&#34;&gt;Jared Sumner&amp;rsquo;s blog post&lt;/a&gt;. The important part is that it was done in about two weeks by one human engineer and a bunch of Claude Fable agents. It is true that the engineer was the original author of Bun. But there was no way this could have been done in the pre-AI era. It would have taken many engineers and years to complete such a task. Because, not only is it error-prone, it also has a &amp;lsquo;moving target&amp;rsquo; problem. Suppose you rewrite it by hand by staying up at night. When you are done after a few months, the original software has changed. Bugs have been fixed and new features have been added. You catch up, and fall behind. This continues for a while until you run out of time or money.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Thirty Six Hours in SF</title>
       <link>https://debamitro.github.io/blog/thirty-six-hours-in-sf-2026/</link>
