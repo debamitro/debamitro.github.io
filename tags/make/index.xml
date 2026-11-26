@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Make on Home page of Debamitro Chakraborti</title>
+    <link>https://debamitro.github.io/tags/make/</link>
+    <description>Recent content in Make on Home page of Debamitro Chakraborti</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 25 Nov 2026 21:42:01 -0500</lastBuildDate>
+    <atom:link href="https://debamitro.github.io/tags/make/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Makefiles and a Make Fork</title>
+      <link>https://debamitro.github.io/blog/makefiles-and-a-make-fork/</link>
+      <pubDate>Wed, 25 Nov 2026 21:42:01 -0500</pubDate>
+      <guid>https://debamitro.github.io/blog/makefiles-and-a-make-fork/</guid>
+      <description>&lt;p&gt;I think it was back in 2014 that I got introduced to advanced Makefiles. Before that, I was aware of &lt;a href=&#34;https://www.gnu.org/software/make/&#34;&gt;make&lt;/a&gt; being used to build and deploy software and also to run automated tests. I knew how to read and write Makefiles. Or so I thought.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-problem&#34;&gt;The problem&lt;/h2&gt;&#xA;&lt;p&gt;This was a problem at work. Our build was taking more than an hour (!) and most of us thought that it was a necessary evil when you have many millions of lines of code to compile and link.&#xA;A very senior technical guy thought otherwise.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

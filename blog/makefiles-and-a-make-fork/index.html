@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:url"           content="https://debamitro.github.io/blog/makefiles-and-a-make-fork/" />
+<meta property="og:type"          content="website" />
+<meta property="og:title"         content="Makefiles and a Make Fork" />
+<meta property="og:description"   content="Makefiles and a Make Fork" />
+
+    <title>
+      Makefiles and a Make Fork
+    </title>
+        <link rel="stylesheet" type="text/css" href="https://debamitro.github.io//css/normalize.css" />
+    <link rel="stylesheet" type="text/css" href="https://debamitro.github.io//css/style.css" />
+
+    <script src="https://debamitro.github.io//js/onready.js"></script>
+    <script src="https://debamitro.github.io//js/transformtextnodes.js"></script>
+    <script src="https://debamitro.github.io//generate-bangla-utf8-cljs-demo/target/out.js"></script>
+    <script>
+      ready(transformtextnodes(generate_bangla_utf8_cljs.converter.to_bangla_utf8));
+    </script>
+        
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TT65MZJG4S"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      
+      gtag('config', 'G-TT65MZJG4S');
+    </script>
+    
+
+    
+<script>
+    async function getPageViews() {
+      const pageViewsArea = document.querySelector('#pageViews');
+      if (pageViewsArea) {
+        try {
+          const path = '\/blog\/makefiles-and-a-make-fork';
+          const finalPath = path.endsWith('/') ? path : path + '/';
+          const response = await fetch('https://simple-ga-stats.onrender.com/api/v1?site=debamitro.github.io&page=' + encodeURIComponent(finalPath));
+          const data = await response.json();
+          if (data.success && data.data.length > 0) {
+            pageViewsArea.textContent = data.data[0].sessions + ' views';
+          }
+        } catch (error) {
+          console.error('Error fetching page views:', error);
+        }
+      }
+    }
+    
+   ready(getPageViews);
+  </script>
+  
+    
+    
+    <script src="https://debamitro.github.io//js/external-links.js"></script>
+  </head>
+  <body>
+    
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v22.0"></script>
+  
+    <div class="my-menu-bar">
+  <ul class="my-menu">
+    <li class="my-menu-item">
+      <a href="https://debamitro.github.io/" class="my-menu-item-link">Home</a>
+    </li>
+    
+    <li class="my-menu-item">
+      <a href="/projects/" class="my-menu-item-link">💻⚙️ Projects</a>
+    </li>
+    
+    <li class="my-menu-item">
+      <a href="/blog/" class="my-menu-item-link">📝 Blog</a>
+    </li>
+    
+    <li class="my-menu-item">
+      <a href="/about/" class="my-menu-item-link">🙋🏻‍♂️ About</a>
+    </li>
+    
+    <li class="my-menu-item">
+      <a href="https://x.com/debamitro" class="my-menu-item-link" target="_blank"><img src="https://debamitro.github.io//images/x-logo-white.png" /></a>
+    </li>
+    <li class="my-menu-item">
+      <a href="https://github.com/debamitro" class="my-menu-item-link" target="_blank"><img src="https://debamitro.github.io//images/github-mark-white.png" /></a>
+    </li>
+  </ul>
+</div>
+
+    <div class="my-page-container">
+      <div class="my-page-head">
+        Makefiles and a Make Fork
+      </div>
+      <hr />
+      <div class="my-page-date">
+        November 25, 2026
+      </div>
+      <div class="my-page-visits">
+        <svg class="analytics-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16">
+          <path fill="currentColor" d="M3 3v18h18v-2H5V3H3zm14 12l-4-4-4 4-4-4v3l4 4 4-4 4 4v-3z"/>
+        </svg>
+        <span id="pageViews"></span>
+      </div>
+      <div class="my-page-tags">
+        Tags:
+        
+          
+            <a href="/tags/build" class="tag-link">build</a>, 
+            <a href="/tags/make" class="tag-link">make</a>, 
+            <a href="/tags/software" class="tag-link">software</a>
+        
+      </div>
+      <div class="my-page-content">
+        <p>I think it was back in 2014 that I got introduced to advanced Makefiles. Before that, I was aware of <a href="https://www.gnu.org/software/make/">make</a> being used to build and deploy software and also to run automated tests. I knew how to read and write Makefiles. Or so I thought.</p>
+<h2 id="the-problem">The problem</h2>
+<p>This was a problem at work. Our build was taking more than an hour (!) and most of us thought that it was a necessary evil when you have many millions of lines of code to compile and link.
+A very senior technical guy thought otherwise.</p>
+<h2 id="recursive-and-non-recursive-make">Recursive and non-recursive make</h2>
+<p>Our software source tree had multiple levels, and each level had its own Makefile. The top-level Makefile declared targets and dependencies for that level, and its commands included make invocations for the next levels. And so on. The Makefiles were fairly small and readable, it looked nice and clean. But the whole build was taking a hell lot of time, apparently because of this. There is a famous paper by Peter Miller titled <a href="https://aegis.sourceforge.net/auug97.pdf">Recursive Make Considered Harmful</a> that explains this problem in detail.</p>
+<h2 id="non-recursive-make-and-the-power-of-makefiles">Non-recursive make and the power of Makefiles</h2>
+<p>The build problem at work was being solved by flattening the multi-level Makefiles to one effective Makefile. I was a temporary helping hand for the project, which is how I saw how fast the build became the moment the recursion went away - at least 3 times faster.
+The new Makefile employed many of the advanced features of make, which almost turn it into a functional programming language.</p>
+<p>For example, you can write a list manipulation function like this in make:</p>
+<div class="highlight"><pre tabindex="0" style="color:#272822;background-color:#fafafa;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-make" data-lang="make"><span style="display:flex;"><span><span style="color:#111">list</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">23</span> <span style="color:#ae81ff">17</span> <span style="color:#ae81ff">29</span> <span style="color:#ae81ff">10</span> <span style="color:#ae81ff">50</span> <span style="color:#ae81ff">34</span>
+</span></span><span style="display:flex;"><span><span style="color:#111">addnum</span> <span style="color:#f92672">=</span> <span style="color:#00a8c8">$(</span>foreach num,<span style="color:#00a8c8">$(</span>2<span style="color:#00a8c8">)</span>,<span style="color:#00a8c8">$(</span>shell expr <span style="color:#00a8c8">$(</span>num<span style="color:#00a8c8">)</span> + <span style="color:#00a8c8">$(</span>1<span style="color:#00a8c8">)))</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75af00">all</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>	@echo original: <span style="color:#00a8c8">$(</span>list<span style="color:#00a8c8">)</span>
+</span></span><span style="display:flex;"><span>	@echo adding 20: <span style="color:#d88200">&#39;$(call addnum,20,$(list))&#39;</span>
+</span></span></code></pre></div><p>If you run this Makefile, it will print out</p>
+<div class="highlight"><pre tabindex="0" style="color:#272822;background-color:#fafafa;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>original: <span style="color:#ae81ff">23</span> <span style="color:#ae81ff">17</span> <span style="color:#ae81ff">29</span> <span style="color:#ae81ff">10</span> <span style="color:#ae81ff">50</span> <span style="color:#ae81ff">34</span>
+</span></span><span style="display:flex;"><span>adding 20: <span style="color:#ae81ff">43</span> <span style="color:#ae81ff">37</span> <span style="color:#ae81ff">49</span> <span style="color:#ae81ff">30</span> <span style="color:#ae81ff">70</span> <span style="color:#ae81ff">54</span>
+</span></span></code></pre></div><h2 id="going-deeper-into-make">Going deeper into make</h2>
+<p>The real power of going non-recursive comes from the massive parallelism. If one make invocation is aware of all the files which need to be compiled and their dependencies on each other, it can do a much better job of utilizing multiple processor cores. <a href="https://www.jgc.org">John Graham Cumming</a> explained a lot of these details in his <a href="https://nostarch.com/gnumake">book on GNU make</a>. I got to know about this because we were using his company&rsquo;s product Electric Accelerator at work.</p>
+<p>We finally ended up using an open source Makefile framework called <a href="https://github.com/aostruszka/nonrec-make">nonrec-make</a>. Once this was done, the next challenge was debugging build problems. I learned about a fork of GNU make called <a href="https://github.com/Trepan-Debuggers/remake">remake</a> which we used for debugging make.</p>
+<h2 id="my-own-fork-of-make">My own fork of make</h2>
+<p>I decided to create my own fork of make, for statically analyzing Makefiles. The GNU make source code is surprisingly small and simple. It didn&rsquo;t take me long to figure out how to modify it. I took me much longer for figuring out how to build a release version of make. The entire autotools system GNU uses is quite clunky, in my opinion. Anyways, that&rsquo;s the story of how I created <a href="https://github.com/debamitro/make-analyze">make-analyze</a> - my fork of make with additional static analysis features. I also added an HTML export feature and a PyQT-based GUI viewer.</p>
+<p>I did use it a bit at work. But I never got around to finding an open source use case - a large project which used Makefiles. I think I tried it on the CPython source code a few times, and then stopped working on the project.</p>
+<p>The last thing I did on this front was submit a talk about all of this at <a href="https://bangbangcon.com">an NYC tech conference</a>. It was, of course, not accepted :-)</p>
+
+      </div>
+      
+      <div class="tweet-button-container">
+        <div style="float:left">
+        <a href="https://twitter.com/share?ref_src=twsrc%5Etfw" 
+           class="twitter-share-button" 
+           data-text="Makefiles and a Make Fork" 
+           data-via="debamitro" 
+           data-hashtags="build,make,software" 
+           data-show-count="false">
+          Share on X
+        </a>
+        </div>
+        <div style="float:left; margin-left: 5px">
+         <div class="fb-share-button" data-href="https://debamitro.github.io/blog/makefiles-and-a-make-fork/" data-layout="button" data-size="small">
+          <a target="_blank" 
+          href="https://www.facebook.com/sharer/sharer.php?u=https%2f%2fdebamitro.github.io%2fblog%2fmakefiles-and-a-make-fork%2f&amp;src=sdkpreparse" 
+          class="fb-xfbml-parse-ignore">
+          Share on Facebook
+        </a>
+        </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="my-bottom-bar">
+  Made using <a href="https://gohugo.io" target="_blank">Hugo</a>
+  (<a href="https://www.github.com/debamitro/debamitro.github.io/tree/master/src" target="_blank">source</a>)
+</div>
+
+  </body>
+
+</html>
