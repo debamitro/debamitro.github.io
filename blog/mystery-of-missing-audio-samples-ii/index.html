@@ -149,6 +149,10 @@
 <p>I realized that this solution was right in front of me all along. Because this is how portaudio works. The callback function supplied to the portaudio stream is supposed to return 0 when it knows it should receive more samples, and return 1 when it knows it got all the samples it needed. The portaudio &lsquo;paex_record.c&rsquo; example which I was running had this all along - in the 8 lines starting from <a href="https://github.com/PortAudio/portaudio/blob/52aee492edc64605dcc65afff13776c4dad81910/examples/paex_record.c#L112">here</a>. A lot of my debugging attempts were unnecessary to solve the problem. They did help me learn a lot of Rust concepts, so I am not complaining!</p>
 
       </div>
+
+      <div class="rss-subscribe-note">
+        If you liked reading this, please <a href="/index.xml">subscribe to my RSS feed</a>.
+      </div>
       
       <div class="tweet-button-container">
         <div style="float:left">
